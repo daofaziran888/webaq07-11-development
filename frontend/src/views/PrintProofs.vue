@@ -3,6 +3,10 @@
     <header class="page-head">
       <div><h2>印制校样</h2><p class="page-desc">登记校样、核对印制范围并签发考生版。</p></div>
     </header>
+    <div class="continuation-bar" data-testid="print-proofs-continuation-entry">
+      <span>存量印制任务的回执续办：GA-Q01「对外校改说明」按授权单签发、北校凭回执领件，以及同印次 20 份存量卷的校改续办，统一在新入口办理。</span>
+      <RouterLink class="btn primary" to="/receipt-continuation" data-testid="print-proofs-open-continuation">前往回执续办</RouterLink>
+    </div>
     <form class="filter-bar" @submit.prevent="register">
       <label class="filter-item">试卷号<input v-model.trim="draft.paper" required></label>
       <label class="filter-item">题号<input v-model.trim="draft.number" required></label>
@@ -82,3 +86,22 @@ function issue(): void {
   message.value = '已下载考生校样'
 }
 </script>
+
+<style scoped>
+.continuation-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #708c70;
+  border-left: 5px solid #175849;
+  background: #f1f7ef;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #344e40;
+}
+</style>

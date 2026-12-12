@@ -1,8 +1,9 @@
 <template>
-  <div class="app-shell">
+  <RouterView v-if="isPublicRoute" :key="$route.path" />
+  <div v-else class="app-shell">
     <aside class="app-side">
       <h1 class="app-title">试卷审校编辑台</h1>
-      <nav class="nav-list">
+      <nav class="nav-list" aria-label="业务模块导航">
         <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
           {{ item.label }}
         </RouterLink>
@@ -18,5 +19,33 @@
 </template>
 
 <script setup lang="ts">
-const navItems = [{ label: "运营概览", path: "/" }, { label: "题目编辑", path: "/question" }, { label: "选项编排", path: "/option" }, { label: "答案设置", path: "/answer" }, { label: "审校意见", path: "/correction" }, { label: "知识点标注", path: "/knowledge" }, { label: "难度等级", path: "/difficulty" }, { label: "试卷组合", path: "/paper" }, { label: "修改痕迹", path: "/trace" }, { label: "题目来源", path: "/origin" }, { label: "复核记录", path: "/review" }, { label: "题型分类", path: "/type" }, { label: "版面排布", path: "/layout" }, { label: "密封信息", path: "/seal" }, { label: "印制登记", path: "/print" }, { label: "印制校样", path: "/print-proofs" }, { label: "回收记录", path: "/recall" }, { label: "审校交接", path: "/handover" }, { label: "统计报表", path: "/report" }, { label: "质量稽核", path: "/audit" }]
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const isPublicRoute = computed(() => route.meta.public === true)
+
+const navItems = [
+  { label: '运营概览', path: '/' },
+  { label: '题目编辑', path: '/question' },
+  { label: '选项编排', path: '/option' },
+  { label: '答案设置', path: '/answer' },
+  { label: '审校意见', path: '/correction' },
+  { label: '知识点标注', path: '/knowledge' },
+  { label: '难度等级', path: '/difficulty' },
+  { label: '试卷组合', path: '/paper' },
+  { label: '修改痕迹', path: '/trace' },
+  { label: '题目来源', path: '/origin' },
+  { label: '复核记录', path: '/review' },
+  { label: '题型分类', path: '/type' },
+  { label: '版面排布', path: '/layout' },
+  { label: '密封信息', path: '/seal' },
+  { label: '印制登记', path: '/print' },
+  { label: '印制校样', path: '/print-proofs' },
+  { label: '回执续办', path: '/receipt-continuation' },
+  { label: '回收记录', path: '/recall' },
+  { label: '审校交接', path: '/handover' },
+  { label: '统计报表', path: '/report' },
+  { label: '质量稽核', path: '/audit' },
+]
 </script>

@@ -28,6 +28,16 @@
       </span>
     </p>
 
+    <section v-if="moduleKey === 'print'" class="continuation-entry" data-testid="print-continuation-entry">
+      <div class="continuation-entry-text">
+        <strong>存量印制任务 · 回执续办入口</strong>
+        <span>GA-Q01 印次有 20 份同印次存量卷待校改；校印员从原登记发起校改，按北校原签发回执核定获准卷题与补取归属。</span>
+      </div>
+      <RouterLink class="btn primary" to="/receipt-continuation" data-testid="print-continuation-open">
+        进入回执续办
+      </RouterLink>
+    </section>
+
     <form class="filter-bar" @submit.prevent="reload">
       <label v-for="field in filterFields" :key="field" class="filter-item">
         <span>{{ field }}</span>
@@ -60,6 +70,14 @@
             >
               {{ action }}
             </button>
+            <RouterLink
+              v-if="moduleKey === 'print' && String(row['试卷编号'] ?? '').startsWith('GA-Q')"
+              class="link continuation-row-link"
+              :to="`/receipt-continuation?from=print&paper=${encodeURIComponent(String(row['试卷编号']))}`"
+              :data-testid="`print-row-continuation-${row.id}`"
+            >
+              回执续办
+            </RouterLink>
           </td>
         </tr>
         <tr v-if="!rows.length">
@@ -133,6 +151,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 
 import {
   createEntry,
@@ -149,6 +168,7 @@ import {
 } from '@/domain/cross-module'
 
 const props = defineProps<{ moduleKey: string }>()
+const route = useRoute()
 const meta = moduleMeta(props.moduleKey)
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
@@ -244,5 +264,29 @@ function refreshCrossPanel() {
 }
 refreshCrossPanel()
 
-onMounted(reload)
+onMounted(() => {
+  // 从回执续办入口带 paper 跳回原印制登记时，自动按该卷号过滤。
+  if (props.moduleKey === 'print' && typeof route.query.paper === 'string' && route.query.paper.trim()) {
+    filters.value['试卷编号'] = route.query.paper.trim()
+  }
+  void reload()
+})
 </script>
+
+<style scoped>
+.continuation-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #708c70;
+  border-left: 5px solid #175849;
+  background: #f1f7ef;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+.continuation-entry-text { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #344e40; max-width: 760px; line-height: 1.7; }
+.continuation-row-link { font-weight: 700; white-space: nowrap; }
+</style>
